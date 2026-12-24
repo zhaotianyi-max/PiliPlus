@@ -1,3 +1,13 @@
+> ### 🛠️ 本仓库修复版说明（`v2.2.1-fix.mcdn`）
+>
+> **修复问题**：解决了原版 PiliPlus（含 `2.2.1`）打开部分视频时**一直转圈加载、反复提示「视频链接打开失败，重试中」**（日志报 `tls: IO error: End of file` / `upos-sz-mirror*.bilivideo.com:4483`）的 Bug。
+>
+> - **直接下载修复版**：👉 [**前往 Releases 下载编译好的 Windows 便携版 / 安装版**](https://github.com/zhaotianyi-max/PiliPlus/releases)（所有 CDN 选项均可正常使用，无需改用基础 URL）
+> - **原因详解与实测对比**：👉 [**查看 Issue #1 完整源码与原理分析**](https://github.com/zhaotianyi-max/PiliPlus/issues/1) ｜ [**查看核心修复提交 (`2d49a30e`)**](https://github.com/zhaotianyi-max/PiliPlus/commit/2d49a30e)
+> - **原版用户临时规避方案**：若暂未替换本修复版，可在 `设置 -> 音视频设置 -> CDN 设置` 中选 **`基础URL（不推荐）`** 并**关闭 `音频不跟随 CDN 设置`** 临时绕过该 Bug。
+
+---
+
 <div align="center">
     <img width="200" height="200" src="assets/images/logo/logo.png">
 </div>
