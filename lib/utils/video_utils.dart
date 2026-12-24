@@ -108,7 +108,13 @@ abstract final class VideoUtils {
                   queryParameters: {'url': mcdnTf},
                 ).toString()
         : Uri.parse(mcdnUpgcxcode)
-              .replace(host: defaultCDNService.host ?? CDNService.ali.host)
+              .replace(
+                scheme: 'https',
+                host: (isAudio && disableAudioCDN)
+                    ? CDNService.ali.host
+                    : (defaultCDNService.host ?? CDNService.ali.host),
+                port: 443,
+              )
               .toString();
   }
 

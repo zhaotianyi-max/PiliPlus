@@ -75,4 +75,66 @@ void main() {
     expect(VideoUtils.getCdnUrl([cosov, lookalike, akamai]), akamai);
     expect(VideoUtils.getCdnUrl([cosov, lookalike]), cosov);
   });
+
+  test(
+    'mcdn upgcxcode replacement resets custom port and scheme to https:443',
+    () {
+      const mcdn8082 =
+          'http://xy1x2x3x4xy.mcdn.bilivideo.cn:8082/upgcxcode/01/audio.m4s'
+          '?os=mcdn&upsig=sig&orderid=1,3';
+      const mcdn4483 =
+          'https://example.edge.mountaintoys.cn:4483/upgcxcode/01/audio.m4s'
+          '?os=mcdn&upsig=sig&orderid=1,3';
+
+      expect(
+        VideoUtils.getCdnUrl([
+          mcdn8082,
+          mcdn4483,
+        ], defaultCDNService: CDNService.ali),
+        'https://upos-sz-mirrorali.bilivideo.com/upgcxcode/01/audio.m4s'
+        '?os=mcdn&upsig=sig&orderid=1,3',
+      );
+      expect(
+        VideoUtils.getCdnUrl([
+          mcdn8082,
+          mcdn4483,
+        ], defaultCDNService: CDNService.cos),
+        'https://upos-sz-mirrorcos.bilivideo.com/upgcxcode/01/audio.m4s'
+        '?os=mcdn&upsig=sig&orderid=1,3',
+      );
+      expect(
+        VideoUtils.getCdnUrl([mcdn8082], defaultCDNService: CDNService.ali),
+        'https://upos-sz-mirrorali.bilivideo.com/upgcxcode/01/audio.m4s'
+        '?os=mcdn&upsig=sig&orderid=1,3',
+      );
+    },
+  );
+
+  test(
+    'mcdn upgcxcode fallback with backupUrl or disabled audio CDN uses ali:443',
+    () {
+      const mcdn4483 =
+          'https://example.edge.mountaintoys.cn:4483/upgcxcode/01/audio.m4s'
+          '?os=mcdn&upsig=sig';
+
+      expect(
+        VideoUtils.getCdnUrl([
+          mcdn4483,
+        ], defaultCDNService: CDNService.backupUrl),
+        'https://upos-sz-mirrorali.bilivideo.com/upgcxcode/01/audio.m4s'
+        '?os=mcdn&upsig=sig',
+      );
+
+      VideoUtils.disableAudioCDN = true;
+      expect(
+        VideoUtils.getCdnUrl(
+          [mcdn4483],
+          defaultCDNService: CDNService.cos,
+          isAudio: true,
+        ),
+        'https://upos-sz-mirrorali.bilivideo.com/upgcxcode/01/audio.m4s'
+        '?os=mcdn&upsig=sig',
+      );
+    },
+  );
 }
